@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHMED VPS | استضافة VPS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f5f7ff;font-family:Arial,sans-serif}
+header{padding:28px 7%;background:#101a2d;border-bottom:1px solid #263653}
+h1{color:#55aaff;margin:0}
+header p{color:#aab8d0}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+.hero{text-align:center;padding:35px 10px}
+.hero h2{font-size:32px}
+.hero p,.muted{color:#aab8d0;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#111c30;border:1px solid #293c5d;border-radius:15px;padding:22px}
+.card h3{color:#69b8ff}
+.price{font-size:26px;font-weight:bold;margin:15px 0}
+button{background:#1688ed;color:white;border:0;border-radius:9px;padding:12px 18px;font-size:15px;cursor:pointer}
+button:hover{background:#086bc1}
+input,select{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;border:1px solid #344765;background:#091426;color:white}
+label{color:#cbd7eb}
+section{margin:35px 0}
+.result{font-size:25px;color:#69b8ff;font-weight:bold}
+footer{text-align:center;padding:25px;color:#8292ad}
+</style>
+</head>
+<body>
+<header>
+<h1>AHMED VPS</h1>
+<p>خوادم افتراضية بخطط مرنة وأسعار مناسبة</p>
+</header>
+<main>
+<div class="hero">
+<h2>ابدأ خادمك الخاص الآن</h2>
+<p>اختر الباقة المناسبة أو صمّم باقتك بنفسك، ثم أرسل طلب الاشتراك للمراجعة والتفعيل اليدوي.</p>
+</div>
+
+<section>
+<h2>الباقات الجاهزة</h2>
+<div class="grid">
+<div class="card">
+<h3>Starter VPS</h3>
+<p>1 CPU · RAM 2 GB · SSD 25 GB</p>
+<div class="price">100 جنيه / شهر</div>
+<button onclick="choose('Starter VPS',100)">اطلب الباقة</button>
+</div>
+<div class="card">
+<h3>Professional VPS</h3>
+<p>2 CPU · RAM 4 GB · SSD 50 GB</p>
+<div class="price">200 جنيه / شهر</div>
+<button onclick="choose('Professional VPS',200)">اطلب الباقة</button>
+</div>
+<div class="card">
+<h3>Business VPS</h3>
+<p>4 CPU · RAM 8 GB · SSD 100 GB</p>
+<div class="price">400 جنيه / شهر</div>
+<button onclick="choose('Business VPS',400)">اطلب الباقة</button>
+</div>
+</div>
+<p class="muted">الأسعار المعروضة تجريبية وقابلة للتعديل قبل استقبال العملاء.</p>
+</section>
+
+<section class="card">
+<h2>صمّم باقتك بنفسك</h2>
+<label>عدد أنوية المعالج CPU</label>
+<select id="cpu" onchange="calc()">
+<option value="50">1 نواة</option>
+<option value="100">2 نواة</option>
+<option value="200">4 أنوية</option>
+<option value="400">8 أنوية</option>
+</select>
+<label>الذاكرة RAM</label>
+<select id="ram" onchange="calc()">
+<option value="30">2 GB</option>
+<option value="60">4 GB</option>
+<option value="120">8 GB</option>
+<option value="240">16 GB</option>
+</select>
+<label>مساحة التخزين SSD</label>
+<select id="disk" onchange="calc()">
+<option value="20">25 GB</option>
+<option value="40">50 GB</option>
+<option value="80">100 GB</option>
+<option value="160">200 GB</option>
+</select>
+<p>السعر الشهري التقديري:</p>
+<div class="result" id="total">100 جنيه</div>
+<button onclick="customOrder()">اطلب الباقة المخصصة</button>
+</section>
+
+<section class="card" id="order">
+<h2>إرسال طلب اشتراك</h2>
+<label>الاسم</label>
+<input id="name" placeholder="اكتب اسمك">
+<label>وسيلة التواصل</label>
+<input id="contact" placeholder="رقم الهاتف أو تيليجرام">
+<label>تفاصيل الطلب</label>
+<input id="details" placeholder="اسم الباقة أو مواصفاتها">
+<button onclick="sendOrder()">تجهيز الطلب</button>
+<p class="muted" id="notice">سيتم تجهيز بيانات طلبك لتنسخها وترسلها للإدارة للمراجعة والتفعيل اليدوي.</p>
+</section>
+</main>
+<footer>© 2026 AHMED VPS — جميع الحقوق محفوظة</footer>
+
+<script>
+let selected="باقة مخصصة";
+function calc(){
+let sum=Number(cpu.value)+Number(ram.value)+Number(disk.value);
+total.textContent=sum+" جنيه / شهر";
+}
+function choose(plan,price){
+selected=plan+" - "+price+" جنيه شهرياً";
+details.value=selected;
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+function customOrder(){
+calc();
+selected="باقة مخصصة - "+total.textContent+
+" | CPU: "+cpu.options[cpu.selectedIndex].text+
+" | RAM: "+ram.options[ram.selectedIndex].text+
+" | SSD: "+disk.options[disk.selectedIndex].text;
+details.value=selected;
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+function sendOrder(){
+let n=document.getElementById("name").value.trim();
+let c=document.getElementById("contact").value.trim();
+let d=document.getElementById("details").value.trim();
+if(!n||!c||!d){notice.textContent="من فضلك املأ الاسم ووسيلة التواصل وتفاصيل الطلب.";return;}
+let msg="طلب اشتراك AHMED VPS\nالاسم: "+n+"\nالتواصل: "+c+"\nالطلب: "+d;
+if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>notice.textContent="تم نسخ الطلب. أرسله للإدارة لمراجعته.");}
+else{notice.textContent=msg;}
+}
+calc();
+</script>
+</body>
+</html>
